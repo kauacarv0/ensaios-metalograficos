@@ -53,7 +53,7 @@ function periodicSampleData(symbol:string,s:any){
   const value=s?.[col(symbol)]??s?.chem?.[col(symbol)]??null;
   const aliases:any={C:['c','carbono'],Si:['si','silicio'],Mn:['mn','manganes'],P:['p','fosforo'],S:['s','enxofre'],Cr:['cr','cromo'],Ni:['ni','niquel'],Mo:['mo','molibdenio'],Cu:['cu','cobre'],Ti:['ti','titanio'],Pb:['pb','chumbo'],B:['b','boro'],Al:['al','aluminio'],Sn:['sn','estanho'],V:['v','vanadio'],Sb:['sb','antimonio'],Nb:['nb','niobio'],N:['n','nitrogenio'],Fe:['fe','ferro'],Ceq:['ceq','carbonoequivalente']};
   const keys=aliases[symbol]||[col(symbol)];
-  const reasons=(s?.classifications||[]).flatMap((st:any)=>(st.reasons||[]).map((r:any)=>({...r,standard:st.code,standardStatus:st.status}))).filter((r:any)=>{const p=col(r.parameter);return keys.some((k:string)=>p===k||p.includes(k)||k.includes(p))});
+  const reasons=(s?.classifications||[]).flatMap((st:any)=>(st.reasons||[]).map((r:any)=>({...r,standard:st.code,standardStatus:st.status}))).filter((r:any)=>{const p=col(r.parameter);return keys.some((k:string)=>p===k)});
   return {value,reasons};
 }
 export default function Home(){
